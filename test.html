@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revolt Voice Assistant - Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .test-section {
+            background: #f5f5f5;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .warning { background: #fff3cd; color: #856404; }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        button:disabled { background: #6c757d; cursor: not-allowed; }
+        pre {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🚀 Revolt Voice Assistant - Setup Test</h1>
+    
+    <div class="test-section">
+        <h2>📋 Setup Instructions</h2>
+        <ol>
+            <li><strong>Install Dependencies:</strong> <code>npm install</code></li>
+            <li><strong>Configure API Key:</strong> <code>npm run setup</code></li>
+            <li><strong>Start Server:</strong> <code>npm run dev</code></li>
+            <li><strong>Open Application:</strong> <a href="http://localhost:3000" target="_blank">http://localhost:3000</a></li>
+        </ol>
+    </div>
+
+    <div class="test-section">
+        <h2>🧪 API Tests</h2>
+        <button onclick="testHealth()">Test Server Health</button>
+        <button onclick="testGemini()">Test Gemini API</button>
+        <button onclick="testMicrophone()">Test Microphone</button>
+        <div id="testResults"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>🔧 Troubleshooting</h2>
+        <h3>Common Issues:</h3>
+        <ul>
+            <li><strong>Server not starting:</strong> Check if port 3000 is available</li>
+            <li><strong>API key errors:</strong> Verify your Gemini API key is correct</li>
+            <li><strong>Microphone access:</strong> Allow microphone permissions in browser</li>
+            <li><strong>Audio not playing:</strong> Check browser audio settings</li>
+        </ul>
+        
+        <h3>Browser Compatibility:</h3>
+        <ul>
+            <li>✅ Chrome (recommended)</li>
+            <li>✅ Firefox</li>
+            <li>✅ Edge</li>
+            <li>❌ Safari (limited WebRTC support)</li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h2>📚 Example Questions</h2>
+        <p>Try these questions once the voice assistant is running:</p>
+        <ul>
+            <li>"Tell me about the Revolt RV400"</li>
+            <li>"What are the charging options for Revolt bikes?"</li>
+            <li>"Where can I find Revolt service centers?"</li>
+            <li>"What's the price of the RV300?"</li>
+            <li>"How do I book a test ride?"</li>
+        </ul>
+    </div>
+
+    <script>
+        async function testHealth() {
+            const results = document.getElementById('testResults');
+            results.innerHTML = '<div class="status warning">Testing server health...</div>';
+            
+            try {
+                const response = await fetch('http://localhost:3000/health');
+                const data = await response.json();
+                
+                if (response.ok) {
+                    results.innerHTML = `
+                        <div class="status success">✅ Server is running!</div>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                } else {
+                    results.innerHTML = `<div class="status error">❌ Server error: ${response.status}</div>`;
+                }
+            } catch (error) {
+                results.innerHTML = `<div class="status error">❌ Cannot connect to server: ${error.message}</div>`;
+            }
+        }
+
+        async function testGemini() {
+            const results = document.getElementById('testResults');
+            results.innerHTML = '<div class="status warning">Testing Gemini API...</div>';
+            
+            try {
+                const response = await fetch('http://localhost:3000/test-gemini');
+                const data = await response.json();
+                
+                if (response.ok) {
+                    results.innerHTML = `
+                        <div class="status success">✅ Gemini API is working!</div>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                } else {
+                    results.innerHTML = `<div class="status error">❌ Gemini API error: ${data.error || response.status}</div>`;
+                }
+            } catch (error) {
+                results.innerHTML = `<div class="status error">❌ Cannot test Gemini API: ${error.message}</div>`;
+            }
+        }
+
+        async function testMicrophone() {
+            const results = document.getElementById('testResults');
+            results.innerHTML = '<div class="status warning">Testing microphone access...</div>';
+            
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ 
+                    audio: {
+                        echoCancellation: true,
+                        noiseSuppression: true,
+                        autoGainControl: true
+                    } 
+                });
+                
+                results.innerHTML = `
+                    <div class="status success">✅ Microphone access granted!</div>
+                    <p>Audio tracks: ${stream.getAudioTracks().length}</p>
+                    <p>Sample rate: ${stream.getAudioTracks()[0]?.getSettings().sampleRate || 'Unknown'}</p>
+                `;
+                
+                stream.getTracks().forEach(track => track.stop());
+                
+            } catch (error) {
+                results.innerHTML = `<div class="status error">❌ Microphone access denied: ${error.message}</div>`;
+            }
+        }
+
+        window.addEventListener('load', () => {
+            setTimeout(testHealth, 1000);
+        });
+    </script>
+</body>
+</html> 

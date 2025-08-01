@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revolt Motors Voice Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="https://revoltmotors.com/assets/images/logo.png" alt="Revolt Motors Logo" class="logo">
+      <h1>Revolt Motors Voice Assistant</h1>
+    </header>
+
+    <main>
+      <div class="chat-container">
+        <div class="status" id="status">Ready to chat</div>
+        <div class="controls">
+          <button id="startBtn" class="btn primary">
+            <span class="icon">🎤</span> Start Speaking
+          </button>
+          <button id="stopBtn" class="btn secondary" disabled>
+            <span class="icon">⏹</span> Stop
+          </button>
+          <button id="helpBtn" class="btn tertiary">
+            <span class="icon">❓</span> Help
+          </button>
+        </div>
+        <audio id="responseAudio" controls></audio>
+      </div>
+
+      <div class="fallback-input">
+        <h3>Or type your question:</h3>
+        <input type="text" id="textInput" placeholder="Ask about Revolt Motors...">
+        <button id="sendTextBtn" class="btn primary">Send</button>
+      </div>
+    </main>
+
+    <footer>
+      <p>Powered by Gemini Live API</p>
+    </footer>
+  </div>
+
+  <div id="helpModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>How to use the voice assistant</h2>
+      <ul>
+        <li>Click <strong>Start Speaking</strong> to begin voice chat</li>
+        <li>Speak clearly into your microphone</li>
+        <li>You can interrupt the assistant by speaking while it's responding</li>
+        <li>Click <strong>Stop</strong> to end the recording</li>
+        <li>Try questions like:
+          <ul>
+            <li>"Tell me about Revolt Motors RV400"</li>
+            <li>"What are the charging options?"</li>
+            <li>"Where can I buy a Revolt bike?"</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
